@@ -1,0 +1,398 @@
+
+<script
+  async="async"
+  data-cfasync="false"
+  src="//pl28180421.effectivegatecpm.com/127f6a74455c8e74b6edd84d1f07ea03/invoke.js"
+></script>
+<div id="container-127f6a74455c8e74b6edd84d1f07ea03"></div>
+
+
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Birthday Magic </title>
+<style>
+  :root{
+    --bg1: linear-gradient(180deg,#081028,#0b1630 60%);
+    --card:#0f1930;
+    --accent:#ffb703;
+    --glass: rgba(255,255,255,0.03);
+    --muted:#cfe0ff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; min-height:100vh; font-family:Inter, system-ui, -apple-system, "Noto Sans", Roboto, Arial; color:var(--muted); background:var(--bg1); display:flex; align-items:center; justify-content:center; padding:18px;}
+  .app{width:100%; max-width:980px; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:18px; padding:18px; position:relative; overflow:hidden; box-shadow:0 12px 50px rgba(2,6,23,0.6);}
+  header{display:flex; align-items:center; gap:12px; margin-bottom:12px;}
+  header h2{margin:0; font-size:18px; color:#fff;}
+  .grid{display:grid; grid-template-columns:1fr 360px; gap:16px; align-items:start;}
+  .visual{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.05)); padding:12px; border-radius:12px; text-align:center; position:relative;}
+  .visual img{max-width:100%; border-radius:12px; box-shadow:0 14px 40px rgba(3,6,20,0.6);}
+  .carouselDots{display:flex; gap:6px; justify-content:center; margin-top:10px;}
+  .dot{width:9px;height:9px;border-radius:9px;background:rgba(255,255,255,0.12);}
+  .dot.active{background:var(--accent); box-shadow:0 4px 12px rgba(255,183,3,0.15); transform:scale(1.2)}
+
+  .controls{background:var(--glass); padding:14px; border-radius:12px;}
+  label{display:block; font-size:13px; color:var(--muted); margin-bottom:6px;}
+  input[type="text"]{width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.04); background:transparent; color:#fff; outline:none; font-size:15px;}
+  .row{display:flex; gap:8px; margin-top:10px;}
+  button{padding:10px 12px; border-radius:10px; border:0; cursor:pointer; font-weight:700;}
+  .btn-primary{background:linear-gradient(90deg,#ff6b6b,#ffb703); color:#111;}
+  .btn-ghost{background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--muted);}
+  .whatsapp{background:linear-gradient(90deg,#14A44D,#27C06F); color:white; display:flex; gap:8px; align-items:center; justify-content:center;}
+  .linkBox{margin-top:12px; display:flex; gap:8px; align-items:center;}
+  .linkVal{flex:1; background:rgba(255,255,255,0.02); padding:8px 10px; border-radius:8px; color:#dfe7ff; font-size:13px; overflow-wrap:anywhere;}
+  .playOverlay{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none;}
+  .playBtn{pointer-events:auto; background:linear-gradient(45deg,#7b61ff,#ff6b8a); padding:14px 20px; border-radius:999px; font-weight:800; font-size:18px; color:#fff; box-shadow:0 12px 40px rgba(125,80,255,0.18);}
+  /* celebration */
+  .celebrateText{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; pointer-events:none; z-index:6;}
+  .celebrateText h1{font-size:44px; margin:0; color:#fff; text-shadow:0 10px 40px rgba(0,0,0,0.6); transform:translateY(-8px); opacity:0;}
+  .celebrateText p{margin:0; font-size:18px; color:#ffd37d; opacity:0;}
+  .typeAnim{border-right:2px solid rgba(255,255,255,0.85); padding-right:6px; display:inline-block; animation:blink 1s steps(2) infinite;}
+  @keyframes blink{50%{border-color:transparent}}
+  /* canvas for fireworks */
+  canvas#fx{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:3;}
+  footer{margin-top:12px; font-size:13px; color:#9fb0ff; display:flex; justify-content:space-between; align-items:center;}
+  @media (max-width:880px){
+    .grid{grid-template-columns:1fr; }
+    .celebrateText h1{font-size:28px;}
+  }
+</style>
+</head>
+<body>
+  <div class="app" id="app">
+    <header>
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden>
+        <path d="M12 2l2.1 4.6L19 8l-3.5 3.1L16 16l-4-2.5L8 16l1.5-4.9L6 8l4.9-1.4L12 2z" fill="#ffb703"/>
+      </svg>
+      <h2>Birthday Magic — Personalized Share</h2>
+    </header>
+
+    <div class="grid">
+      <div class="visual" id="visualArea">
+        <!-- carousel of gifs to simulate dynamic visuals -->
+        <img id="mainGif" src="cake.gif" alt="Cake animation">
+        <div class="carouselDots" id="dots"></div>
+        <div style="margin-top:10px;color:#dfe7ff;font-size:14px">Tap cake to burst fireworks • Tap play to start music</div>
+      </div>
+
+      <div class="controls" aria-label="Controls">
+        <label for="fromName">आपका नाम (From)</label>
+        <input id="fromName" type="text" placeholder="Type your name — e.g., Anshu">
+
+        <div class="row">
+          <button class="btn-primary" id="genBtn">Generate Link</button>
+          <button class="whatsapp" id="shareBtn" title="Share">
+            <!-- whatsapp icon -->
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M20.5 3.5A11.9 11.9 0 0012 0C5.373 0 0 5.373 0 12 0 14.1.55 16.14 1.6 18L0 24l6.2-1.6A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12 0-3.2-1.25-6.2-3.5-8.5z" fill="#fff"/></svg>
+            WhatsApp
+          </button>
+        </div>
+
+        <div class="linkBox" id="linkBox" style="display:none;">
+          <div class="linkVal" id="linkVal" title="Generated link will appear here"></div>
+          <button class="btn-ghost" id="copyBtn">Copy</button>
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:8px;">
+          <!-- Download existing jaadoo.mp4 (must be placed in same folder) -->
+          <a id="downloadBtn" class="btn-ghost" download="jaadoo.mp4" href="jaadoo.mp4" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
+            ⤓ Download jaadoo.mp4
+          </a>
+          <button id="previewMsg" class="btn-ghost">Preview Message</button>
+        </div>
+
+        <div style="margin-top:12px;">
+          <small style="color:#9fb0ff">Note: To use name-based songs, add files named <code>song-Name.mp3</code> (e.g., <code>song-Anshu.mp3</code>) or keep <code>song-default.mp3</code> / <code>happy_bday.mp3</code>.</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Celebration overlay -->
+    <div class="celebrateText" id="celebrateText" aria-hidden="true">
+      <h1 id="bigMsg">Happy Birthday!</h1>
+      <p id="subMsg">Wishing you joy, love & magic ✨</p>
+    </div>
+
+    <canvas id="fx"></canvas>
+
+    <!-- Play overlay -->
+    <div class="playOverlay" id="playOverlay" style="display:none">
+      <button class="playBtn" id="bigPlay">Play Wishes & Fireworks</button>
+    </div>
+
+    <audio id="bgAudio" src="song-default.mp3" preload="auto"></audio>
+
+    <footer>
+      <div>Made with ✨ for celebrations</div>
+      <div style="font-size:13px;color:#dfe7ff">Shareable link will include your name — ?from=YourName</div>
+    </footer>
+  </div>
+
+<script>
+(function(){
+  // Config: list of gif filenames to cycle through (place these in same folder)
+  const gifList = ['cake.gif','cake2.gif','cake3.gif']; // replace/add filenames you have
+  // fireworks intensity multiplier (higher = more particles)
+  const INTENSITY_MULT = 3.0;
+
+  // DOM
+  const mainGif = document.getElementById('mainGif');
+  const dots = document.getElementById('dots');
+  const fromInput = document.getElementById('fromName');
+  const genBtn = document.getElementById('genBtn');
+  const shareBtn = document.getElementById('shareBtn');
+  const linkBox = document.getElementById('linkBox');
+  const linkVal = document.getElementById('linkVal');
+  const copyBtn = document.getElementById('copyBtn');
+  const downloadBtn = document.getElementById('downloadBtn');
+  const previewMsg = document.getElementById('previewMsg');
+  const celebrateText = document.getElementById('celebrateText');
+  const bigMsg = document.getElementById('bigMsg');
+  const subMsg = document.getElementById('subMsg');
+  const playOverlay = document.getElementById('playOverlay');
+  const bigPlay = document.getElementById('bigPlay');
+  const bgAudio = document.getElementById('bgAudio');
+
+  // canvas fireworks
+  const fx = document.getElementById('fx');
+  const ctx = fx.getContext('2d');
+  function fit(){ fx.width = window.innerWidth; fx.height = window.innerHeight; }
+  window.addEventListener('resize', fit); fit();
+
+  // Preload gifs
+  let availableGifs = [];
+  (function preload(){
+    for(const g of gifList){
+      const img = new Image();
+      img.src = g;
+      img.onload = ()=>{ availableGifs.push(g); };
+      img.onerror = ()=>{ /* ignore missing */ };
+    }
+    // create carousel dots
+    for(let i=0;i<gifList.length;i++){
+      const d = document.createElement('div');
+      d.className='dot'+(i===0?' active':'');
+      d.dataset.idx = i;
+      d.addEventListener('click', ()=>{ setGif(i); });
+      dots.appendChild(d);
+    }
+  })();
+
+  let currentGifIdx = 0;
+  function setGif(i){
+    currentGifIdx = i % gifList.length;
+    mainGif.src = gifList[currentGifIdx];
+    // update dots
+    Array.from(dots.children).forEach((el, idx)=> el.classList.toggle('active', idx===currentGifIdx));
+  }
+  // autoplay rotate visuals every 6s
+  setGif(0);
+  setInterval(()=> setGif((currentGifIdx+1)%gifList.length), 6000);
+
+  // Utility sanitize name
+  function sanitize(n){ return (n||'').toString().trim().replace(/[<>\"&]/g,'').slice(0,40); }
+
+  // Build share URL
+  function makeURL(name){
+    const base = location.origin + location.pathname;
+    return base + '?from=' + encodeURIComponent(name||'');
+  }
+
+  // Copy
+  copyBtn.addEventListener('click', async ()=>{
+    try{ await navigator.clipboard.writeText(linkVal.textContent); copyBtn.textContent='Copied ✔'; setTimeout(()=>copyBtn.textContent='Copy',1300); }
+    catch(e){ alert('Copy failed — please copy manually.'); }
+  });
+
+  // Generate link
+  genBtn.addEventListener('click', ()=>{
+    const name = sanitize(fromInput.value || 'Someone');
+    const url = makeURL(name);
+    linkVal.textContent = url;
+    linkBox.style.display = 'flex';
+    // attempt to start audio and celebration
+    tryPlayForName(name);
+  });
+
+  // Share button
+  shareBtn.addEventListener('click', async ()=>{
+    const name = sanitize(fromInput.value || 'Someone');
+    const url = makeURL(name);
+    linkVal.textContent = url;
+    linkBox.style.display = 'flex';
+    const shareText = `Happy Birthday! 🎉\nOpen the wish: ${url}\nFrom: ${name}`;
+    // try Web Share API
+    if(navigator.share){
+      try{ await navigator.share({title:'Happy Birthday!', text:shareText, url:url}); return; }catch(e){}
+    }
+    // fallback WhatsApp
+    window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(shareText), '_blank');
+  });
+
+  // preview message (show celebration locally with name)
+  previewMsg.addEventListener('click', ()=>{
+    const name = sanitize(fromInput.value || 'Friend');
+    showCelebrationFor(name);
+    tryPlayForName(name);
+  });
+
+  // If page opened with ?from=Name -> auto-personalize
+  const urlParams = new URLSearchParams(location.search);
+  const incoming = urlParams.get('from') || '';
+  if(incoming){
+    const s = sanitize(incoming);
+    fromInput.value = s;
+    // show immediately
+    showCelebrationFor(s);
+    tryPlayForName(s);
+  }
+
+  // Big play overlay handling
+  async function tryPlayForName(name){
+    // name-based audio selection:
+    const candidate = `song-${name}.mp3`;
+    const defaultCandidates = ['song-default.mp3','happy_bday.mp3','song-default.mp3'];
+    // Check candidate by attempting to fetch HEAD (not always allowed). Simpler: try to set src and attempt play; if fails, fallback.
+    bgAudio.pause();
+    bgAudio.src = candidate;
+    try{
+      await bgAudio.play();
+      // ok
+      playOverlay.style.display='none';
+    }catch(e){
+      // fallback loop through defaults
+      let ok=false;
+      for(const f of defaultCandidates){
+        bgAudio.src = f;
+        try{ await bgAudio.play(); ok=true; break; }catch(err){}
+      }
+      if(!ok){
+        // show overlay to prompt manual play
+        playOverlay.style.display='flex';
+      }else playOverlay.style.display='none';
+    }
+  }
+
+  bigPlay.addEventListener('click', async ()=>{
+    try{
+      await bgAudio.play();
+      playOverlay.style.display='none';
+      const name = sanitize(fromInput.value || 'Friend');
+      showCelebrationFor(name);
+    }catch(e){
+      alert('Play blocked — please interact with page (tap cake) to start audio.');
+    }
+  });
+
+  // Clicking image triggers small burst and tries to play
+  mainGif.addEventListener('click', ()=>{
+    launchFireworks(40 * INTENSITY_MULT);
+    try{ bgAudio.play(); playOverlay.style.display='none'; }catch(e){ playOverlay.style.display='flex'; }
+  });
+
+  // Celebration display (personalized)
+  function showCelebrationFor(name){
+    celebrateText.style.pointerEvents='none';
+    celebrateText.setAttribute('aria-hidden','false');
+    // animate text
+    bigMsg.style.opacity=0; bigMsg.style.transform='translateY(12px)';
+    subMsg.style.opacity=0;
+    bigMsg.textContent = `Happy Birthday ${name}!`;
+    subMsg.textContent = `Wishing you joy, love & magic ✨ — From ${name}`;
+    // simple fade in
+    setTimeout(()=>{ bigMsg.style.transition='transform 700ms ease, opacity 700ms'; bigMsg.style.transform='translateY(0)'; bigMsg.style.opacity=1; },80);
+    setTimeout(()=>{ subMsg.style.transition='opacity 900ms ease'; subMsg.style.opacity=1; },400);
+    // big fireworks
+    launchFireworks(180 * INTENSITY_MULT);
+    setTimeout(()=>launchFireworks(120 * INTENSITY_MULT),900);
+    setTimeout(()=>launchFireworks(90 * INTENSITY_MULT),1700);
+  }
+
+  /* --- FIREWORKS particle system (enhanced intensity) --- */
+  const particles = [];
+  let last = 0;
+  class Particle {
+    constructor(x,y,dx,dy,life,col,size){
+      this.x=x; this.y=y; this.dx=dx; this.dy=dy; this.life=life; this.max=life; this.col=col; this.size=size;
+    }
+    update(dt){
+      this.x += this.dx*dt;
+      this.y += this.dy*dt;
+      this.dy += 0.0008 * dt * 60; // gravity
+      this.dx *= 0.999;
+      this.life -= dt*60;
+    }
+    draw(ctx){
+      const a = Math.max(0, Math.min(1, this.life/this.max));
+      ctx.globalAlpha = a;
+      ctx.beginPath();
+      ctx.fillStyle = this.col;
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
+      ctx.fill();
+    }
+  }
+
+  function rand(a,b){ return a + Math.random()*(b-a); }
+  function launchFireworks(bursts){
+    const w = fx.width, h = fx.height;
+    for(let i=0;i<bursts;i++){
+      const px = rand(0.12*w, 0.88*w);
+      const py = rand(h*0.12, h*0.45);
+      const color = `hsl(${Math.floor(rand(0,360))} ${Math.floor(rand(70,95))}% ${Math.floor(rand(50,70))}%)`;
+      const pieces = Math.floor(rand(20,48)) * (1 + Math.random()*0.5);
+      for(let p=0;p<pieces;p++){
+        const ang = Math.random()*Math.PI*2;
+        const speed = rand(0.6,4.2) * (1 + Math.random()*1.6);
+        const size = rand(1.6,5.2);
+        const life = rand(40,140);
+        particles.push(new Particle(px,py, Math.cos(ang)*speed, Math.sin(ang)*speed, life, color, size));
+      }
+      // spark trail
+      for(let t=0;t<10;t++){
+        particles.push(new Particle(px, py, rand(-3,3), rand(-6,2), rand(20,70), '#fff', rand(1,2.6)));
+      }
+    }
+  }
+
+  function animate(now){
+    const dt = last ? (now-last)/1000 : 0.016;
+    last = now;
+    ctx.clearRect(0,0,fx.width,fx.height);
+    for(let i=particles.length-1;i>=0;i--){
+      const p = particles[i];
+      p.update(dt);
+      p.draw(ctx);
+      if(p.life<=0 || p.y>fx.height+80) particles.splice(i,1);
+    }
+    requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+
+  // Accessibility & UX
+  // Clicking generated link text opens it
+  linkVal.addEventListener('click', ()=>{ if(linkVal.textContent) window.open(linkVal.textContent,'_blank'); });
+
+  // Helpful tip: set download attribute filename (already set in markup)
+  // When downloadBtn is clicked on mobile, behavior depends on browser. It will usually save to Downloads folder or prompt.
+
+  // Small attempt to autoplay muted then unmute (some browsers allow)
+  (async ()=>{
+    try{ bgAudio.muted=true; await bgAudio.play(); bgAudio.pause(); bgAudio.muted=false; }catch(e){}
+  })();
+
+  // Enter key generates link
+  fromInput.addEventListener('keydown', (e)=>{ if(e.key==='Enter') genBtn.click(); });
+
+})();
+</script>
+</body>
+</html>
+
+<script
+  async="async"
+  data-cfasync="false"
+  src="//pl28180421.effectivegatecpm.com/127f6a74455c8e74b6edd84d1f07ea03/invoke.js"
+></script>
+<div id="container-127f6a74455c8e74b6edd84d1f07ea03"></div>
